@@ -1,0 +1,50 @@
+name: 🚢 Deploy to Azure
+
+on:
+  workflow_dispatch:
+    inputs:
+      api_image:
+        description: 'API Container Image'
+        required: true
+        type: string
+      api_digest:
+        description: 'API Container Digest (sha256:...)'
+        required: true
+        type: string
+      api_name:
+        description: 'API Package Name'
+        required: true
+        type: string
+      frontend_image:
+        description: 'Frontend Container Image'
+        required: true
+        type: string
+      frontend_digest:
+        description: 'Frontend Container Digest (sha256:...)'
+        required: true
+        type: string
+      frontend_name:
+        description: 'Frontend Package Name'
+        required: true
+        type: string
+
+
+env:
+  RESOURCE_GROUP_NAME: ${{ vars.AZURE_RESOURCE_GROUP_NAME }}
+  DEMO_INSTANCE_NAME: customer_workshop-expert-bassoon
+  DEMO_SLUG: customer_workshop
+  REGISTRY_URL: "ghcr.io"
+  CONTAINER_APP_ENVIRONMENT_NAME: 
+  CONTAINER_APP_ENVIRONMENT_ID: 
+
+
+jobs:
+  deploy:
+    name: Azure deployment disabled
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deployment disabled
+        run: echo "Azure deployment was disabled in demo creation"
+        shell: bash
+
